@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="offers">
+        <template if:true={offers}>
+            <lightning-datatable
+                key-field="Id"
+                data={offers}
+                columns={columns}
+                onrowselection={handleRowSelection}
+                max-row-selection="2"
+                >
+            </lightning-datatable>
+            <lightning-button label="Proceed to Merge" type="submit" onclick={handleProceedMerge}></lightning-button>
+
+        </template>
+        <template if:true={showMerge}>
+            <lightning-radio-group
+                name="mergeOptions"
+                label="Select Primary Offer"
+                options={mergeOptions}
+                value={selectedMergeOption}
+                onchange={handleMergeOptionChange}>
+            </lightning-radio-group>
+            <lightning-button label="Merge Offers" type="submit" onclick={handleMergeOffers}></lightning-button>
+        </template>
+
+        
+    </lightning-card>
+</template>
